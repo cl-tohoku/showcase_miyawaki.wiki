@@ -8,24 +8,16 @@ http://yamaguchiyuto.hatenablog.com/entry/machine-learning-advent-calendar-2014
 - 分類器f を使ってラベル付データのみで学習，ラベルなしデータの分類をする．
 - その後，高い確信度で分類したラベルなしデータのいくつかをラベル付データとして再学習
 
+
 # Graph-based
-
-1. 半教師ありk近傍法グラフ
-- ラベル付データから同心円内に存在するデータに対し同ラベル付与
-- 分布によっては遠いデータを選択する可能性
-
-2. 半教師あり混合ガウスモデル
-- <a href="http://link.springer.com/article/10.1023/A:1007692713085">Text Classification from Labeled and Unlabeled Documents using EM, Machine Learning 2000</a>（混合多項分布を使ったテキスト分類）
-- 複数の要素ごとに近さを確率で算出，それらを重ね合わせることで近さを導出し，ラベル伝搬を行う
-
-3. 半教師ありSVM
-- 
-
-### 参考
-- <a href="http://mlg.eng.cam.ac.uk/zoubin/talks/lect3ssl.pdf">Graph-based Semi-supervised Learning</a>
-
-## Graph-based semi-supervised learning
+（参考）
+- <a href="https://satomacoto.blogspot.com/2012/07/python.html">Pythonでラベル伝搬法を試してみる</a>
 
 
-## Active graph-based semi-supervised learning
-## Some thoughts on Bayesian semi-supervised learning
+- <a href="http://www.aaai.org/Library/ICML/2003/icml03-118.php">Semi-Supervised Learning Using Gaussian Fields and Harmonic Functions, ICML 2003</a>
+- ラベル間の類似度に基づいてグラフを構築
+- node はデータで edge はデータ間類似度
+- 類似度計算には ガウシアンカーネル を用いることが多い
+- グラフ上で**ラベルを伝搬**させて推定を行う
+- （仮定）異なるラベルでは類似度が大きくならない
+
